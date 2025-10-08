@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Love Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <h1>Check Love!</h1>
+  <input id="name1" placeholder="Name 1">
+  <input id="name2" placeholder="Name 2">
+  <button id="calcButton">Check Love</button>
+  <p id="result"></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-sha256@0.10.0/build/sha256.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+  const button = document.getElementById('calcButton');
+
+  button.addEventListener('click', () => {
+    const n1 = document.getElementById('name1').value;
+    const n2 = document.getElementById('name2').value;
+    const score = checkLove(n1, n2, 49);
+    
+    document.getElementById('result').textContent = `Love score: ${score}%`;
+  });
+  </script>
+</body>
+
+</html>
