@@ -11,28 +11,36 @@
 <body>
   <h1>Check Love!</h1>
   <div class="input-container">
-    <input id="name1" placeholder="Name 1">
-    <p>+</p>
-    <input id="name2" placeholder="Name 2">
-    <button id="calcButton">Check Love</button>
+    <form id="loveForm">
+      <input id="name1" placeholder="Name 1" required>
+      <p>+</p>
+      <input id="name2" placeholder="Name 2" required>
+      <button id="calcButton" type="submit">Check Love</button>
+    </form>
+
     <h2 id="result"></h2>
   </div>
 
-  
+
 
   <script src="https://cdn.jsdelivr.net/npm/js-sha256@0.10.0/build/sha256.min.js"></script>
   <script src="love.js"></script>
   <script>
-    const button = document.getElementById('calcButton');
+    const form = document.getElementById('loveForm');
 
-    button.addEventListener('click', () => {
-      const n1 = document.getElementById('name1').value;
-      const n2 = document.getElementById('name2').value;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // prevent page reload
+      const n1 = document.getElementById('name1').value.trim();
+      const n2 = document.getElementById('name2').value.trim();
+
       const score = checkLove(n1, n2, 32.5);
-
       document.getElementById('result').textContent = `Love score: ${score}%`;
     });
+
   </script>
 </body>
+<footer>
+  <p>Created by WalkingBrain with love.</p>
+</footer>
 
 </html>

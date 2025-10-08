@@ -30,6 +30,11 @@ input, button {
   border: 1px solid var(--accent-color);
   border-radius: 10px;
 }
+button:hover {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  cursor: pointer;
+}
 
 /* Container for inputs, + sign, and button */
 .input-container {
