@@ -1,27 +1,75 @@
 /* styles.css (mobile-first default) */
 
 :root {
-    --bg-color: #f0f0f0;
-    --text-color: #000000;
-    --accent-color: #ff4081;
+  --bg-color: #f0f0f0;
+  --text-color: #000000;
+  --accent-color: #ff4081;
 }
+
 body {
   font-family: sans-serif;
   color: var(--text-color);
   margin: 0;
   padding: 0;
   text-align: center;
+  background-color: var(--bg-color);
 }
 
 h1 {
-  font-size: 1.5rem;
+    font-size: 1.5rem;
+    margin: 1rem auto;
+    text-align: center; /* force text to center */
 }
 
 input, button {
   font-size: 1rem;
   padding: 0.5rem;
   margin: 0.5rem 0;
-  width: 90%; /* almost full width on mobile */
-  border : 1px solid var(--accent-color);
+  width: 90%;
+  /* almost full width on mobile */
+  border: 1px solid var(--accent-color);
   border-radius: 10px;
+}
+
+/* Container for inputs, + sign, and button */
+.input-container {
+  display: flex;
+  flex-direction: column;
+  /* stack items on mobile */
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2rem auto 0 auto;
+}
+
+/* + sign (or any element that should be on its own line) */
+.input-container h2 {
+  font-size: 1.25rem;
+  flex-basis: 100%;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+/* Tablet screens */
+@media (min-width: 600px) {
+  body {
+    text-align: left;
+    padding: 1rem 2rem;
+  }
+
+  input,
+  button {
+    width: 50%;
+  }
+}
+
+/* Desktop screens */
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  input,
+  button {
+    width: 25%;
+  }
 }

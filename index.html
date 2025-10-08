@@ -10,23 +10,28 @@
 
 <body>
   <h1>Check Love!</h1>
-  <input id="name1" placeholder="Name 1">
-  <input id="name2" placeholder="Name 2">
-  <button id="calcButton">Check Love</button>
-  <p id="result"></p>
+  <div class="input-container">
+    <input id="name1" placeholder="Name 1">
+    <p>+</p>
+    <input id="name2" placeholder="Name 2">
+    <button id="calcButton">Check Love</button>
+    <h2 id="result"></h2>
+  </div>
+
+  
 
   <script src="https://cdn.jsdelivr.net/npm/js-sha256@0.10.0/build/sha256.min.js"></script>
-  <script src="script.js"></script>
+  <script src="love.js"></script>
   <script>
-  const button = document.getElementById('calcButton');
+    const button = document.getElementById('calcButton');
 
-  button.addEventListener('click', () => {
-    const n1 = document.getElementById('name1').value;
-    const n2 = document.getElementById('name2').value;
-    const score = checkLove(n1, n2, 32.5);
-    
-    document.getElementById('result').textContent = `Love score: ${score}%`;
-  });
+    button.addEventListener('click', () => {
+      const n1 = document.getElementById('name1').value;
+      const n2 = document.getElementById('name2').value;
+      const score = checkLove(n1, n2, 32.5);
+
+      document.getElementById('result').textContent = `Love score: ${score}%`;
+    });
   </script>
 </body>
 
