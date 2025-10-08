@@ -23,4 +23,3 @@ function checkLove(name1, name2, seed = 0) {
 
     return integerOutput;
 }
-
