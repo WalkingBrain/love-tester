@@ -1,5 +1,5 @@
 // Simple SHA256 implementation for demonstration purposes
-const sha256 = require('js-sha256').sha256;
+
 function strToNumber(s) {
     // Convert string to SHA256 hex, then parse as int mod 10^8
     let hex = sha256(s);
