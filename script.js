@@ -18,7 +18,7 @@ function checkLove(name1, name2, seed = 0) {
         seed = (hash1 * hash2) % 101;
     }
 
-    let output = (hash1 ** 2 + hash2 ** 2) / seed + 1 + seed - combined;
+    let output = ((hash1 + hash2) % 101 + ((hash1 ^ hash2) % 101)) / 2 + seed;
     let integerOutput = Math.abs(Math.floor(output)) % 101;
 
     return integerOutput;
